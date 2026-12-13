@@ -1,37 +1,27 @@
 // components/Disclaimer.js
 import Link from "next/link";
-export const dynamic = "force-dynamic";
 
 const variants = {
-  default: {
+  editor: {
     className:
-      "mt-36 text-sm text-black/60 border-t border-black/20 pt-6 text-center px-4",
+      "mt-12 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800 text-left",
     text: (
       <>
-        ⚠️ <strong>Disclaimer:</strong>
-        Always double-check AI-generated content for accuracy. Content may
-        contain factual errors or bias. See{" "}
-        <Link href="/tos" className="underline hover:text-black">
+        <strong>Review before use:</strong>{" "}
+        This worksheet was generated automatically and may contain errors.
+        Please review it carefully before using it in your classroom. You are
+        responsible for confirming its accuracy and appropriateness for your
+        students and school guidelines. See{" "}
+        <Link href="/tos" className="underline hover:text-amber-950">
           Terms
         </Link>
         .
       </>
     ),
   },
-  editor: {
-    className: "mt-12 text-xs text-red-500 text-left px-0 border-none",
-    text: (
-      <>
-        ⚠️ <strong>AI Notice:</strong>
-        This content was generated using artificial intelligence and may not
-        meet educational standards. Please review carefully before using in a
-        classroom setting. You are solely responsible for ensuring its accuracy,
-        appropriateness, and compliance with your institution’s guidelines.
-      </>
-    ),
-  },
 };
-export default function Disclaimer({ variant = "default" }) {
-  const { className, text } = variants[variant];
+
+export default function Disclaimer({ variant = "editor" }) {
+  const { className, text } = variants[variant] ?? variants.editor;
   return <div className={className}>{text}</div>;
 }

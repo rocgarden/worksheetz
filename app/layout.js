@@ -5,7 +5,6 @@ import config from "@/config";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Disclaimer from "@/components/Disclaimer";
 import { Suspense } from "react";
 import ConditionalAnalytics from "@/components/ConditionalAnalytics";
 import CookieBanner from "@/components/CookieBanner";
@@ -40,7 +39,6 @@ export default function RootLayout({ children }) {
             <Header />
           </Suspense>
           {children}
-          <Disclaimer />
           <Footer />
           <ConditionalAnalytics />
           <CookieBanner />
