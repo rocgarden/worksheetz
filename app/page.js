@@ -12,6 +12,7 @@ import { faqSchemaItems } from "@/data/faq-schema";
 import ReadingPassagesSection from "@/components/ReadingPassagesSection";
 import SubjectCard from "@/components/SubjectCard";
 import InteractivePracticeBeta from "@/components/InteractivePracticeBeta";
+import HowItWorks from "@/components/HowItWorks";
 export default async function Page() {
   const supabase = await createClient();
   let hasActiveSubscription = false;
@@ -72,11 +73,12 @@ export default async function Page() {
         {renderFAQSchema(faqSchemaItems)}
         <Hero isAuthenticated={!!user} />
         <Problem /> 
+        <HowItWorks />
         <FeaturesListicle />
         <InteractivePracticeBeta />
         <SamplePdfCarousel />
         {/* <ReadingPassagesSection/> */}
-<section className="bg-base-100 py-20 px-6">
+{/* <section className="bg-base-100 py-20 px-6">
   <div className="max-w-6xl mx-auto text-center">
     <p className="text-primary font-semibold mb-3">
       Browse by Subject
@@ -126,7 +128,7 @@ export default async function Page() {
       />
     </div>
   </div>
-</section>
+</section> */}
         <Pricing
           isAuthenticated={!!user}
           hasActiveSubscription={hasActiveSubscription}

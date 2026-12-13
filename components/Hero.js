@@ -40,7 +40,6 @@ import ButtonSignin from "@/components/ButtonSignin";
 //           Create practice quizzes in minutes—not days{" "}
 //         </h1>
 //         <p className="text-lg opacity-80 leading-relaxed">
-//           An AI-powered tool that helps educators instantly generate customized
 //           worksheets by subject, grade level, and topic.{" "}
 //         </p>
 //         {/* <ButtonSignin
@@ -93,8 +92,9 @@ import ButtonSignin from "@/components/ButtonSignin";
 //import Link from "next/link";
 
 const Hero = ({ isAuthenticated = false }) => {
-  return (
-    <section className="max-w-7xl mx-auto bg-base-100 flex flex-col lg:flex-row items-center justify-center gap-14 lg:gap-20 px-8 pt-14 pb-20 lg:pt-20 lg:pb-24">
+return (
+    <section className="max-w-7xl mx-auto bg-base-100 grid lg:grid-cols-2 items-center gap-12 lg:gap-16 px-8 pt-14 pb-20 lg:pt-20 lg:pb-24">
+      {/* Left column: copy + buttons */}
       <div className="flex flex-col gap-7 items-center justify-center text-center lg:text-left lg:items-start">
         <div className="flex flex-wrap justify-center lg:justify-start gap-2">
           <span className="bg-secondary text-white text-xs px-3 py-1 rounded-full font-bold">
@@ -108,8 +108,8 @@ const Hero = ({ isAuthenticated = false }) => {
           </span>
         </div>
 
-        <h1 className="font-extrabold text-4xl lg:text-6xl tracking-tight">
-          See every student&apos;s growth with adaptive, TEKS-aligned assessments
+         <h1 className="font-extrabold text-4xl lg:text-5xl tracking-tight">
+            See every student&apos;s growth with adaptive, TEKS-aligned assessments
         </h1>
 
         <p className="text-lg opacity-80 leading-relaxed max-w-xl">
@@ -153,20 +153,55 @@ const Hero = ({ isAuthenticated = false }) => {
         </div>
 
         <p className="text-sm text-base-content/60">
-          Free beta for Reading/ELA, Grades 6-8 • No credit card required •
+          Free beta for Reading/ELA, Grades 6–8 • No credit card required •
           Worksheets included with every plan
         </p>
       </div>
 
-      <div className="lg:w-full">
-       <Image
-        src="/images/hero1.webp"
-        alt="Adaptive, TEKS-aligned student practice and teacher dashboard preview"
-        className="w-full rounded-2xl shadow-xl"
-        priority
-        width={1200}
-        height={900}
-      />
+      {/* Right column: layered product preview */}
+      <div className="relative w-full">
+        {/* Purple backdrop, offset behind the photo */}
+        {/* <div
+          aria-hidden="true"
+          className="absolute inset-0 translate-x-4 translate-y-4 sm:translate-x-6 sm:translate-y-6 rounded-3xl bg-[#4c1d95]"
+        /> */}
+              {/* Right column: capsule + cutout + product card */}
+      <div className="relative mx-auto w-full max-w-lg aspect-[4/5]">
+        {/* Gradient capsule */}
+        <div
+          aria-hidden="true"
+          className="absolute right-0 top-[10%] bottom-0 w-[58%] rounded-full bg-gradient-to-b from-purple-400 via-purple-700 to-[#2d1b69]"
+        />
+
+        {/* Yellow accent dot */}
+        <div
+          aria-hidden="true"
+          className="absolute -right-7 top-[58%] w-14 h-14 rounded-full bg-[#facc15]"
+        />
+
+        {/* Teacher view, peeking out behind the teacher */}
+        <Image
+          src="/images/hero-progress.png"
+          alt="Teacher view showing beginning, middle, and end of year scores and skill gaps by TEKS standard"
+          width={900}
+          height={700}
+          className="absolute left-0 top-[24%] w-[62%] rounded-lg shadow-xl ring-1 ring-purple-100"
+        />
+
+        {/* Teacher cutout: head rises above the capsule, body clipped by its rounded bottom */}
+        <div className="absolute right-0 top-0 bottom-0 w-[58%] rounded-b-full overflow-hidden">
+          <Image
+            src="/images/hero-teacher-cutout.png"
+            alt="Teacher reviewing student progress"
+            width={900}
+            height={1200}
+            priority
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120%] max-w-none h-auto"
+          />
+        </div>
+      </div>
+
+        
       </div>
     </section>
   );
@@ -174,3 +209,32 @@ const Hero = ({ isAuthenticated = false }) => {
 
 export default Hero;
 
+        //secondary image option 
+        // <div className="relative">
+        //   {/* Base: teacher photo */}
+        //   <Image
+        //     src="/images/hero-teacher.webp"
+        //     alt="Teacher reviewing student progress on a laptop"
+        //     width={1200}
+        //     height={900}
+        //     priority
+        //     className="w-full aspect-[4/3] object-cover rounded-3xl"
+        //   />
+
+        //   {/* Teacher view: growth + skill gaps */}
+        //   <Image
+        //     src="/images/hero-progress.png"
+        //     alt="Teacher view showing beginning, middle, and end of year scores and skill gaps by TEKS standard"
+        //     width={900}
+        //     height={700}
+        //     className="absolute -right-[4%] top-[8%] w-[42%] rounded-lg shadow-2xl ring-1 ring-black/10"
+        //   />
+
+        //   {/* Student join card */}
+        //   <Image
+        //     src="/images/hero-join.png"
+        //     alt="Student join screen with a 6-digit join code and first name"
+        //     width={600}
+        //     height={700}
+        //     className="absolute -left-[4%] -bottom-[6%] w-[30%] rounded-lg shadow-2xl ring-4 ring-purple-200"          />
+        // </div>
